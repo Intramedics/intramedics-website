@@ -1,0 +1,75 @@
+/*
+  Intramedics huisstijl: design tokens
+  Eén bron voor kleuren, typografie, ruimte en vormen.
+  Gebruik altijd deze variabelen in plaats van losse waarden.
+*/
+
+:root {
+  /* Kleur: merk */
+  --im-navy: #00354D;          /* hoofdkleur: tekst, logo, primaire knoppen */
+  --im-navy-deep: #01294F;     /* hover en accenten op navy */
+  --im-white: #FFFFFF;
+
+  /* Kleur: neutrale tinten (afgeleid van navy, voor vlakken en lijnen) */
+  --im-ink-muted: #4A6B7C;     /* secundaire tekst, labels (contrast AA op wit) */
+  --im-line-strong: #9FB4C0;   /* randen van velden */
+  --im-line: #D9E1E6;          /* scheidingslijnen, kaartranden */
+  --im-surface-3: #E3E9ED;     /* beeldplaatshouders */
+  --im-surface-2: #E6EEF2;     /* geaccentueerde vlakken */
+  --im-surface-1: #F4F7F9;     /* rustige achtergrondbanden */
+
+  /* Kleur: rollen */
+  --color-text: var(--im-navy);
+  --color-text-muted: var(--im-ink-muted);
+  --color-bg: var(--im-white);
+  --color-bg-soft: var(--im-surface-1);
+  --color-primary: var(--im-navy);
+  --color-primary-hover: var(--im-navy-deep);
+  --color-on-primary: var(--im-white);
+  --color-border: var(--im-line);
+  --color-focus: var(--im-navy);
+
+  /* Typografie */
+  --font-sans: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  --text-xs: 0.75rem;    /* 12px: labels */
+  --text-sm: 0.875rem;   /* 14px: kleine tekst */
+  --text-base: 1rem;     /* 16px: lopende tekst */
+  --text-lg: 1.125rem;   /* 18px: intro */
+  --text-xl: 1.5rem;     /* 24px: h3 */
+  --text-2xl: 2rem;      /* 32px: h2 */
+  --text-3xl: 2.75rem;   /* 44px: h1 */
+  --text-4xl: 3.25rem;   /* 52px: hero */
+
+  --leading-tight: 1.1;
+  --leading-snug: 1.3;
+  --leading-body: 1.65;
+  --tracking-label: 0.08em;
+
+  /* Ruimte (8px-raster) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6rem;
+
+  /* Vormen */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --border-width-strong: 1.5px;
+
+  /* Lay-out */
+  --container: 1240px;
+  --gutter: clamp(1rem, 4vw, 2rem);
+}

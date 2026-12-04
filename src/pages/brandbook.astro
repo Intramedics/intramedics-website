@@ -1,0 +1,203 @@
+---
+import Base from '../layouts/Base.astro';
+
+const brandColors = [
+  { name: 'Navy', token: '--im-navy', hex: '#00354D', role: 'Hoofdkleur: tekst, logo, primaire knoppen', dark: true },
+  { name: 'Navy diep', token: '--im-navy-deep', hex: '#01294F', role: 'Hover en accent op navy', dark: true },
+  { name: 'Wit', token: '--im-white', hex: '#FFFFFF', role: 'Achtergrond, tekst op navy', dark: false },
+];
+
+const neutrals = [
+  { name: 'Tekst gedempt', token: '--im-ink-muted', hex: '#4A6B7C', role: 'Labels, secundaire tekst', dark: true },
+  { name: 'Lijn sterk', token: '--im-line-strong', hex: '#9FB4C0', role: 'Randen van invulvelden', dark: false },
+  { name: 'Lijn', token: '--im-line', hex: '#D9E1E6', role: 'Scheidingslijnen, kaartranden', dark: false },
+  { name: 'Vlak 3', token: '--im-surface-3', hex: '#E3E9ED', role: 'Beeldplaatshouders', dark: false },
+  { name: 'Vlak 2', token: '--im-surface-2', hex: '#E6EEF2', role: 'Geaccentueerde vlakken', dark: false },
+  { name: 'Vlak 1', token: '--im-surface-1', hex: '#F4F7F9', role: 'Rustige achtergrondbanden', dark: false },
+];
+
+const typeScale = [
+  { label: 'Hero · 52 px · SemiBold', size: 'var(--text-4xl)', weight: 600, sample: 'Groeien doen we samen' },
+  { label: 'H1 · 44 px · SemiBold', size: 'var(--text-3xl)', weight: 600, sample: 'Merken, methode en begeleiding' },
+  { label: 'H2 · 32 px · SemiBold', size: 'var(--text-2xl)', weight: 600, sample: 'Wat je krijgt als partner' },
+  { label: 'H3 · 24 px · SemiBold', size: 'var(--text-xl)', weight: 600, sample: 'IM Academy' },
+  { label: 'Intro · 18 px · Regular', size: 'var(--text-lg)', weight: 400, sample: 'Wetenschappelijke huidverzorging, een eigen methode en gratis opleiding.' },
+  { label: 'Tekst · 16 px · Regular', size: 'var(--text-base)', weight: 400, sample: 'Lopende tekst staat links uitgelijnd, met ruime regelafstand en veel witruimte.' },
+  { label: 'Klein · 14 px · Regular', size: 'var(--text-sm)', weight: 400, sample: 'Voorwaarden, metadata en toelichting.' },
+];
+
+const toneDo = [
+  'Spreek de lezer aan met je en jouw: warm en professioneel.',
+  'Schrijf concreet: wat krijgt de professional, wat levert het op.',
+  'Gebruik onze slogan: “Groeien doen we samen”.',
+  'Spreek over artsen, huidtherapeuten en huidexperts, en over hun praktijk.',
+  'Schrijf merknamen correct: Dermaceutic, Renophase, Emmagen, IM Pen, IM Light.',
+  'Onderbouw claims met feiten, cijfers of bronnen.',
+];
+
+const toneDont = [
+  'Het woord “salon”.',
+  'Ongestaafde superlatieven zoals “wereldleider” of “ongeëvenaard”.',
+  'Medische beloftes zonder nuance of zonder vermelding van professioneel gebruik.',
+  'Formuleringen als “Vanaf vandaag hoor je erbij” of “campagnes rond resultaat”.',
+  'Nederlands en Engels door elkaar in koppen en knoppen.',
+  'Algemene knoppen zoals “Lees meer” zonder te zeggen waarheen.',
+];
+---
+<Base title="Brandbook · Intramedics" noindex>
+  <header style="border-bottom:1px solid var(--color-border)">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;padding-block:var(--space-4);gap:var(--space-4);flex-wrap:wrap">
+      <img src="/brand/logo-navy.svg" alt="Intramedics" width="200" height="37" />
+      <nav style="display:flex;gap:var(--space-5);flex-wrap:wrap;font-size:var(--text-sm)">
+        <a href="#logo">Logo</a><a href="#kleur">Kleur</a><a href="#typografie">Typografie</a><a href="#componenten">Componenten</a><a href="#toon">Toon</a><a href="#beeld">Beeld</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container" style="padding-block:var(--space-8)"><div style="display:flex;flex-direction:column;gap:var(--space-4);max-width:820px">
+      <p class="label">Brandbook · versie 0.1</p>
+      <h1>Intramedics huisstijl</h1>
+      <p style="font-size:var(--text-lg)">Sober, rustig en professioneel. Eén kleur, veel witruimte, links uitgelijnd. Dit brandbook is de basis voor de website, het klantenportaal, mails en drukwerk.</p>
+      <p style="font-size:var(--text-sm);color:var(--color-text-muted)">Slogan: <strong>Groeien doen we samen</strong> · Baseline bij het logo: <strong>Driven by skin improvement</strong></p>
+    </div></section>
+
+    <section id="logo" style="background:var(--color-bg-soft);padding-block:var(--space-8)">
+      <div class="container" style="display:flex;flex-direction:column;gap:var(--space-6)">
+        <div><p class="label">01</p><h2>Logo</h2></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--space-5)">
+          <figure class="card" style="margin:0;align-items:center;justify-content:center;min-height:220px">
+            <img src="/brand/logo-navy.svg" alt="Intramedics logo in navy" width="300" height="55" />
+            <figcaption style="font-size:var(--text-sm);color:var(--color-text-muted)">Volledig logo · navy op wit</figcaption>
+          </figure>
+          <figure class="card" style="margin:0;align-items:center;justify-content:center;min-height:220px;background:var(--im-navy);border-color:var(--im-navy)">
+            <img src="/brand/logo-white.svg" alt="Intramedics logo in wit" width="300" height="55" />
+            <figcaption style="font-size:var(--text-sm);color:var(--im-surface-2)">Volledig logo · wit op navy</figcaption>
+          </figure>
+          <figure class="card" style="margin:0;align-items:center;justify-content:center;min-height:220px">
+            <img src="/brand/embleem-navy.svg" alt="Intramedics embleem" width="96" height="83" />
+            <figcaption style="font-size:var(--text-sm);color:var(--color-text-muted)">Embleem · favicon, social, kleine formaten</figcaption>
+          </figure>
+        </div>
+        <ul style="margin:0;padding-left:var(--space-5);display:flex;flex-direction:column;gap:var(--space-2)">
+          <li>Gebruik het logo alleen in navy op wit, of in wit op navy.</li>
+          <li>Laat rondom het logo minstens de hoogte van de letter “I” vrij.</li>
+          <li>Advies voor schermen: het volledige logo minimaal 120 px breed, anders het embleem.</li>
+          <li>Het logo nooit vervormen, draaien, van kleur veranderen of op een drukke foto plaatsen.</li>
+          <li>De swoosh loopt altijd stijgend van links naar rechts: dat staat voor groei.</li>
+          <li>In social carrousels staat het embleem onderaan in het midden van elke slide.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="kleur" style="padding-block:var(--space-8)">
+      <div class="container" style="display:flex;flex-direction:column;gap:var(--space-6)">
+        <div><p class="label">02</p><h2>Kleur</h2><p style="margin-top:var(--space-2);max-width:640px">Navy is de enige merkkleur. De neutrale tinten zijn afgeleid van navy en dienen voor vlakken en lijnen, nooit als accent.</p></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-4)">
+          {brandColors.map((c) => (
+            <div class="card" style="padding:0;overflow:hidden">
+              <div style={`height:120px;background:${c.hex};border-bottom:1px solid var(--color-border)`}></div>
+              <div style="padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-1)">
+                <strong>{c.name}</strong>
+                <span style="font-size:var(--text-sm)">{c.hex} · <code>{c.token}</code></span>
+                <span style="font-size:var(--text-sm);color:var(--color-text-muted)">{c.role}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--space-3)">
+          {neutrals.map((c) => (
+            <div class="card" style="padding:0;overflow:hidden">
+              <div style={`height:72px;background:${c.hex};border-bottom:1px solid var(--color-border)`}></div>
+              <div style="padding:var(--space-3);display:flex;flex-direction:column;gap:2px;font-size:var(--text-sm)">
+                <strong>{c.name}</strong><span>{c.hex}</span><span style="color:var(--color-text-muted)">{c.role}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="typografie" style="background:var(--color-bg-soft);padding-block:var(--space-8)">
+      <div class="container" style="display:flex;flex-direction:column;gap:var(--space-6)">
+        <div><p class="label">03</p><h2>Typografie</h2><p style="margin-top:var(--space-2);max-width:640px">Poppins is het lettertype voor alles: Light voor het woord “INTRA” in het logo, Regular voor tekst, Medium voor knoppen, SemiBold voor koppen. Lato blijft in Mailchimp-mails, Calibri alleen in de adresregel van brieven.</p></div>
+        <div style="display:flex;flex-direction:column;gap:var(--space-5)">
+          {typeScale.map((t) => (
+            <div style="display:grid;grid-template-columns:minmax(160px,220px) 1fr;gap:var(--space-5);align-items:baseline;border-top:1px solid var(--color-border);padding-top:var(--space-4)">
+              <span class="label">{t.label}</span>
+              <span style={`font-size:${t.size};font-weight:${t.weight};line-height:1.2`}>{t.sample}</span>
+            </div>
+          ))}
+          <div style="display:grid;grid-template-columns:minmax(160px,220px) 1fr;gap:var(--space-5);align-items:baseline;border-top:1px solid var(--color-border);padding-top:var(--space-4)">
+            <span class="label">Label · 12 px · SemiBold</span><span class="label" style="color:var(--color-text)">Nieuwe lancering · Renophase</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="componenten" style="padding-block:var(--space-8)">
+      <div class="container" style="display:flex;flex-direction:column;gap:var(--space-6)">
+        <div><p class="label">04</p><h2>Componenten</h2><p style="margin-top:var(--space-2);max-width:640px">Bouwstenen die op de website en in het klantenportaal hetzelfde zijn. Knoppen zeggen altijd wat er gebeurt.</p></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--space-5)">
+          <div class="card">
+            <span class="label">Knoppen</span>
+            <div style="display:flex;flex-wrap:wrap;gap:var(--space-3)">
+              <a class="btn btn-primary" href="#componenten">Word partner</a>
+              <a class="btn btn-secondary" href="#componenten">Plan een kennismaking</a>
+            </div>
+            <div style="background:var(--im-navy);border-radius:var(--radius-md);padding:var(--space-4)">
+              <a class="btn btn-on-dark" href="#componenten">Bestel het pakket</a>
+            </div>
+            <p style="font-size:var(--text-sm);color:var(--color-text-muted)">Eén primaire knop per blok. Minimaal 48 px hoog.</p>
+          </div>
+          <div class="card">
+            <span class="label">Keuzes</span>
+            <div style="display:flex;flex-wrap:wrap;gap:var(--space-2)">
+              <button class="pill" aria-pressed="true" type="button">Arts of kliniek</button>
+              <button class="pill" aria-pressed="false" type="button">Huidtherapeut</button>
+              <button class="pill" aria-pressed="false" type="button">Huidexpert</button>
+            </div>
+            <span class="label" style="margin-top:var(--space-3)">Invulveld</span>
+            <label class="field">Naam van je praktijk<input type="text" placeholder="bv. Huidpraktijk Gent" /></label>
+          </div>
+          <div class="card">
+            <span class="label">Nieuwe lancering · Renophase</span>
+            <h3>La Crème Skin Recharge</h3>
+            <p style="font-size:var(--text-sm)">Kaart: witte achtergrond, dunne lijn, ronde hoeken van 18 px. Label, titel, korte tekst en één duidelijke actie.</p>
+            <a href="#componenten" style="font-size:var(--text-sm)">Bekijk de lancering</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="toon" style="background:var(--color-bg-soft);padding-block:var(--space-8)">
+      <div class="container" style="display:flex;flex-direction:column;gap:var(--space-6)">
+        <div><p class="label">05</p><h2>Toon</h2><p style="margin-top:var(--space-2);max-width:640px">Warm en professioneel, in het Nederlands. We schrijven als partner van de professional: dichtbij, deskundig en concreet.</p></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--space-5)">
+          <div class="card"><span class="label">Wel</span><ul style="margin:0;padding-left:var(--space-5);display:flex;flex-direction:column;gap:var(--space-2)">{toneDo.map((t) => <li>{t}</li>)}</ul></div>
+          <div class="card"><span class="label">Niet</span><ul style="margin:0;padding-left:var(--space-5);display:flex;flex-direction:column;gap:var(--space-2)">{toneDont.map((t) => <li>{t}</li>)}</ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="beeld" style="padding-block:var(--space-8)">
+      <div class="container" style="display:flex;flex-direction:column;gap:var(--space-5)">
+        <div><p class="label">06</p><h2>Beeld en lay-out</h2></div>
+        <ul style="margin:0;padding-left:var(--space-5);display:flex;flex-direction:column;gap:var(--space-2);max-width:760px">
+          <li>Echte beelden: het team, de opleidingen, behandelingen en partners. Geen stockfoto's.</li>
+          <li>Rustige achtergronden en veel witruimte. Afgeronde hoeken op beelden en kaarten.</li>
+          <li>Tekst links uitgelijnd, korte blokken, één boodschap per sectie.</li>
+          <li>Productbeelden van de merken volgen de huisstijl van het merk zelf, in een Intramedics-kader.</li>
+          <li>Geen sliders of zware animaties: snel en duidelijk op de gsm gaat voor.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer style="background:var(--im-navy);color:var(--im-white)">
+    <div class="container" style="padding-block:var(--space-6);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-4);font-size:var(--text-sm)">
+      <img src="/brand/logo-white.svg" alt="Intramedics" width="180" height="33" />
+      <span>Intramedics BV · Kortrijksesteenweg 1202 B/C · Sint-Denijs-Westrem</span>
+    </div>
+  </footer>
+</Base>
