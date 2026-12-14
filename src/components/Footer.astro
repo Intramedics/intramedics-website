@@ -1,0 +1,43 @@
+---
+import { portaal, telefoon } from '../data/home';
+const merkNamen = ['Dermaceutic', 'Renophase', 'Préime', 'Theraderm', 'Emmagen', 'I’M Devices'];
+---
+<footer class="footer">
+  <div class="container">
+    <div class="grid grid--7-5 align-end footer__top">
+      <p class="display-2"><span class="thin">Driven by</span>skin improvement.</p>
+      <div class="stack">
+        <p class="lead">Klaar om met onze merken te werken? Je accountmanager neemt binnen 1 werkdag contact op.</p>
+        <div class="row"><a class="btn btn-on-dark" href="/#contact">Word partner</a><a class="link" href="/#scan">Doe de praktijkscan</a></div>
+      </div>
+    </div>
+    <div class="footer__cols">
+      <div class="stack" style="gap:var(--space-4)">
+        <img src="/brand/embleem-white.svg" alt="" width="54" height="44" style="height:44px;width:auto;align-self:flex-start" />
+        <span class="muted">Professionele partner voor huidverbetering in België, Nederland en Luxemburg.</span>
+      </div>
+      <div>
+        <p class="footer__label">Onze merken</p>
+        {merkNamen.map((m) => <a href="/#merken">{m}</a>)}
+      </div>
+      <div>
+        <p class="footer__label">Ontdek</p>
+        <a href="/#wie">Wie we zijn</a><a href="/#huidvraag">De huid bepaalt het resultaat</a><a href="/#academy">IM Academy</a><a href="/#vragen">Veelgestelde vragen</a>
+      </div>
+      <div>
+        <p class="footer__label">Aan de slag</p>
+        <a href="/#contact">Word partner</a><a href="/#scan">Praktijkscan</a><a href={portaal}>Mijn Intramedics</a>
+      </div>
+      <div>
+        <p class="footer__label">België · Intramedics HQ</p>
+        <span class="nowrap">Kortrijksesteenweg 1202 B/C</span><br />Sint-Denijs-Westrem<br /><a href={telefoon.href} style="display:inline">{telefoon.toon}</a>
+        <p class="footer__label" style="margin-top:var(--space-4)">Nederland · Intramedics office</p>
+        <span class="nowrap">Catharina van Renneslaan 20</span><br />Hilversum
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2027 Intramedics · BTW [nummer] · Uitsluitend voor professionals</span>
+      <span>[Privacy] · [Cookies] · [Algemene voorwaarden]</span>
+    </div>
+  </div>
+</footer>

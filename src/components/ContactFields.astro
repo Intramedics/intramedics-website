@@ -1,0 +1,11 @@
+---
+interface Props { prefix: string; }
+const { prefix } = Astro.props;
+---
+<div class="form-grid">
+  <label class="field">Naam<input name="naam" id={`${prefix}-naam`} autocomplete="name" required /></label>
+  <label class="field">Praktijk<input name="praktijk" id={`${prefix}-praktijk`} autocomplete="organization" required /></label>
+  <label class="field">Professioneel e-mailadres<input type="email" name="email" id={`${prefix}-email`} autocomplete="email" required /></label>
+  <label class="field">Telefoon<input type="tel" name="telefoon" id={`${prefix}-telefoon`} autocomplete="tel" /></label>
+</div>
+<label class="consent"><input type="checkbox" name="akkoord" required /><span>Ik ben professional en ga akkoord dat Intramedics mij contacteert over deze aanvraag.</span></label>

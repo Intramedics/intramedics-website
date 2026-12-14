@@ -1,11 +1,345 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Logos from '../components/Logos.astro';
+import ContactFields from '../components/ContactFields.astro';
+import { merken, merkenlijst, pijlers, huidvragen, fasen, onderdelen, wie, pijnpunten, academy, getuigenissen, noden, timing, faq, telefoon } from '../data/home';
+
+import fotoGesprek from '../assets/foto/gesprek.jpg';
+import fotoTas from '../assets/foto/tas.jpg';
+import fotoGebouw from '../assets/foto/gebouw.jpg';
+import fotoPubliek from '../assets/foto/publiek.jpg';
+import fotoSchrijven from '../assets/foto/schrijven.jpg';
+import fotoQuoteGesprek from '../assets/foto/quote-gesprek.jpg';
+import fotoQuotePubliek from '../assets/foto/quote-publiek.jpg';
+
+const quoteFoto = { 'quote-gesprek': fotoQuoteGesprek, 'quote-publiek': fotoQuotePubliek, schrijven: fotoSchrijven } as const;
+const alleMerken = merken.map((m) => m.id);
+const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
 ---
-<Base title="Intramedics" noindex>
-  <main class="container" style="min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:var(--space-5);padding-block:var(--space-8)">
-    <img src="/brand/logo-navy.svg" alt="Intramedics" width="320" height="59" />
-    <p class="label">Nieuwe website in opbouw</p>
-    <p style="max-width:560px">Deze omgeving bevat voorlopig alleen de basis van de huisstijl.</p>
-    <a class="btn btn-secondary" href="/brandbook" style="align-self:flex-start">Bekijk het brandbook</a>
+<Base title="Intramedics | Sterke merken, één professionele partner" noindex>
+  <Header />
+  <main id="main">
+
+    <section class="section--navy hero">
+      <div class="container hero__in">
+        <div class="hero__text">
+          <h1 class="display-1"><span class="thin">Sterke merken.</span>Eén professionele partner.</h1>
+          <p class="lead hero__lead">Intramedics verdeelt {merkenlijst} in België, Nederland en Luxemburg. We begeleiden artsen, huidtherapeuten en huidexperts met opleiding, technologie en praktijkontwikkeling.</p>
+          <div class="row">
+            <a class="btn btn-on-dark" href="#contact">Word partner</a>
+            <a class="btn btn-ghost-on-dark" href="#scan">Doe de praktijkscan</a>
+          </div>
+        </div>
+        <div class="figure figure--left hero__figure">
+          <Image src={fotoGesprek} alt="Professionals in gesprek tijdens een opleidingsdag van Intramedics" widths={[480, 800, 1200]} sizes="(min-width: 981px) 40vw, 100vw" loading="eager" fetchpriority="high" />
+        </div>
+      </div>
+    </section>
+
+    <section class="after-hero" id="merken" aria-label="Onze merken">
+      <div class="container">
+        <div class="marquee">
+          <div class="marquee__track">
+            <div class="logos"><Logos ids={alleMerken} schaal={0.78} /></div>
+            <div class="logos" aria-hidden="true"><Logos ids={alleMerken} schaal={0.78} decoratief /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="wie">
+      <div class="container grid grid--7-5 align-center">
+        <div class="stack" style="gap:var(--space-6)">
+          <h2 class="display-2"><span class="thin">Wie</span>we zijn.</h2>
+          <p class="belief">Wij geloven dat duurzame huidverbetering begint bij <b>kennis, innovatie en samenwerking.</b></p>
+          <div class="lines">
+            {pijlers.map(([naam, tekst]) => (
+              <div class="lines__row"><span class="pillar">{naam}</span><span class="muted small">{tekst}</span></div>
+            ))}
+          </div>
+          <div><a class="btn btn-primary" href="#contact" data-interesse="Kennismakingsgesprek">Plan een kennismakingsgesprek</a></div>
+        </div>
+        <div class="figure" style="height:clamp(320px,42vw,600px)">
+          <Image src={fotoTas} alt="Deelnemer met een tas van Intramedics op een opleidingsdag" widths={[480, 800, 1200]} sizes="(min-width: 981px) 40vw, 100vw" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="huidvraag">
+      <div class="container stack" style="gap:var(--space-6)">
+        <div class="grid grid--5-7 align-end" style="gap:var(--space-6)">
+          <h2 class="display-2"><span class="thin">De huid bepaalt</span>het resultaat.</h2>
+          <div class="stack" style="gap:var(--space-4)">
+            <p class="muted">Voorbereiden, behandelen en herstellen horen samen. Daarom selecteren we merken op inhoud en klinische relevantie, zodat ze elkaar versterken. Kies een huidvraag en zie hoe.</p>
+            <div class="chips chips--scroll" role="group" aria-label="Huidvraag">
+              {huidvragen.map((v, i) => <button class="option option--chip" type="button" data-huidvraag={v.id} aria-pressed={i === 0 ? 'true' : 'false'}>{v.naam}</button>)}
+            </div>
+          </div>
+        </div>
+        <div aria-live="polite">
+          {huidvragen.map((v, i) => (
+            <div class="plan" data-plan={v.id} hidden={i !== 0}>
+              <div class="plan__head">
+                <h3 class="display-3">{v.naam}</h3>
+                <p class="muted" style="font-size:var(--text-lg)">{v.tekst}</p>
+              </div>
+              <ol class="flow">
+                {fasen(v).map(([naam, ids]) => (
+                  <li><p class="flow__label">{naam}</p><div class="logos logos--wrap"><Logos ids={ids} schaal={0.7} /></div></li>
+                ))}
+              </ol>
+              <div class="plan__foot">
+                <a class="btn btn-primary" href="#contact" data-interesse={`Behandeladvies: ${v.naam}`}>Vraag behandeladvies</a>
+                <p class="xs muted" style="margin-top:var(--space-4)">Uitsluitend voor professioneel gebruik, volgens indicatie en bevoegdheid. [Indeling te bevestigen]</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="plek">
+      <div class="container grid grid--5-7 align-center">
+        <div class="figure figure--left" style="height:clamp(320px,44vw,620px)">
+          <Image src={fotoGebouw} alt="Het gebouw van Intramedics en Art Medico Clinic in Sint-Denijs-Westrem" widths={[480, 800, 1200]} sizes="(min-width: 981px) 40vw, 100vw" />
+        </div>
+        <div class="stack">
+          <h2 class="display-2"><span class="thin">Eén visie,</span>één plek.</h2>
+          <p class="lead muted">In Sint-Denijs-Westrem zitten Intramedics, Art Medico Clinic, de IM Academy en Emmagenics onder één dak. Wat we in de huidpraktijk zien, nemen we mee naar onze opleidingen en naar de ontwikkeling van nieuwe producten.</p>
+          <div class="lines">
+            {onderdelen.map(([naam, tekst]) => <div class="lines__row"><b>{naam}</b><span class="muted">{tekst}</span></div>)}
+          </div>
+          <div><a class="btn btn-primary" href="#contact" data-interesse="Bezoek aan het hoofdkantoor">Plan een bezoek</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="scan">
+      <div class="container grid grid--4-8">
+        <div class="stack">
+          <h2 class="display-2"><span class="thin">Waar wil jij</span>naartoe?</h2>
+          <p class="muted">Drie korte vragen, vertrekkend van waar jij vandaag tegenaan loopt. Je ziet meteen een eerste richting. Je gegevens vragen we pas daarna.</p>
+        </div>
+        <div class="panel" data-scan>
+          <div class="stack scan-step" data-step="0">
+            <div class="progress"><i style="width:33%"></i></div>
+            <p class="small muted">Vraag 1 van 3</p>
+            <h3 class="display-3">Wie ben je?</h3>
+            <div class="options options--2">
+              {wie.map((w) => <button class="option" type="button" data-pick="wie" data-value={w.kort} aria-pressed="false">{w.label}</button>)}
+            </div>
+          </div>
+          <div class="stack scan-step" data-step="1" hidden>
+            <div class="progress"><i style="width:66%"></i></div>
+            <p class="small muted">Vraag 2 van 3</p>
+            <h3 class="display-3" tabindex="-1">Waar loop je vandaag tegenaan?</h3>
+            <div class="options">
+              {pijnpunten.map((p) => <button class="option" type="button" data-pick="pijn" data-value={p.id} aria-pressed="false">{p.vraag}</button>)}
+            </div>
+            <div><button class="link" type="button" data-back>Vorige vraag</button></div>
+          </div>
+          <div class="stack scan-step" data-step="2" hidden>
+            <div class="progress"><i style="width:100%"></i></div>
+            <p class="small muted">Vraag 3 van 3 · optioneel</p>
+            <h3 class="display-3" tabindex="-1">Welke huidvragen zie je het vaakst?</h3>
+            <div class="chips">
+              {huidvragen.map((v) => <button class="option option--chip" type="button" data-multi={v.naam.toLowerCase()} aria-pressed="false">{v.naam}</button>)}
+            </div>
+            <div class="row" style="gap:var(--space-5)"><button class="btn btn-primary" type="button" data-show>Toon mijn resultaat</button><button class="link" type="button" data-back>Vorige vraag</button></div>
+          </div>
+          {pijnpunten.map((p) => (
+            <div class="stack scan-result" data-result={p.id} hidden>
+              <p class="small muted" data-result-meta>Je resultaat</p>
+              <h3 class="display-3" tabindex="-1" style="font-size:var(--text-display-3)">{p.titel}</h3>
+              <p class="lead muted">{p.waarom}</p>
+              <div class="logos logos--wrap" style="gap:var(--space-4) var(--space-8)"><Logos ids={p.merken} schaal={0.78} /></div>
+              <form class="result-form" data-lead-form data-endpoint={formEndpoint} data-bron="Praktijkscan">
+                <div>
+                  <p style="font-size:var(--text-xl);font-weight:var(--weight-semibold);line-height:var(--leading-snug)">Je volgende stap: {p.stap}</p>
+                  <p class="small muted">Laat je gegevens achter. Je accountmanager neemt je resultaat mee naar het gesprek.</p>
+                </div>
+                <input type="hidden" name="scan" data-scan-summary />
+                <ContactFields prefix={`scan-${p.id}`} />
+                <div class="row" style="gap:var(--space-5)"><button class="btn btn-primary" type="submit">Bespreek mijn resultaat</button><button class="link" type="button" data-restart>Begin opnieuw</button></div>
+                <p class="xs muted">Een eerste richting op basis van je antwoorden, afhankelijk van indicatie en bevoegdheid.</p>
+              </form>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="academy">
+      <div class="container grid grid--5-7 align-center">
+        <div class="figure" style="height:clamp(320px,44vw,620px)">
+          <Image src={fotoPubliek} alt="Deelnemers tijdens de Advanced Course van de IM Academy" widths={[480, 800, 1200]} sizes="(min-width: 981px) 40vw, 100vw" />
+        </div>
+        <div class="stack">
+          <h2 class="display-2"><span class="thin">IM Academy.</span>Kennis brengt je verder.</h2>
+          <p class="lead muted">Een merk is pas sterk als je weet hoe je het inzet. Daarom hoort opleiding bij elk partnerschap, gratis, voor jou en je team.</p>
+          <div class="lines">
+            {academy.map(([naam, tekst]) => <div class="lines__row"><b>{naam}</b><span class="muted small">{tekst}</span></div>)}
+          </div>
+          <p class="small muted">In Sint-Denijs-Westrem en Hilversum · Thema’s: peelings, microneedling, LED, combinatietherapie</p>
+          <div><a class="btn btn-primary" href="#contact" data-interesse="IM Academy: info voor nieuwe partners">Ontdek de IM Academy als partner</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--navy" aria-roledescription="carrousel" aria-label="Getuigenissen">
+      <div class="container stack" style="gap:var(--space-6)">
+        <div class="row" style="justify-content:space-between">
+          <h2 class="display-3">Wat partners zeggen</h2>
+          <div class="row" style="gap:var(--space-2)">
+            <button class="btn btn-ghost-on-dark carousel__nav" type="button" data-carousel="-1" aria-label="Vorige getuigenis">‹</button>
+            <button class="btn btn-ghost-on-dark carousel__nav" type="button" data-carousel="1" aria-label="Volgende getuigenis">›</button>
+          </div>
+        </div>
+        <div class="carousel" tabindex="0" data-carousel-track>
+          {getuigenissen.map((g, i) => (
+            <figure class="carousel__item" role="group" aria-roledescription="dia" aria-label={`${i + 1} van ${getuigenissen.length}`}>
+              <div class="figure figure--left carousel__figure">
+                <Image src={quoteFoto[g.foto as keyof typeof quoteFoto]} alt="" widths={[480, 800]} sizes="(min-width: 981px) 30vw, 100vw" style="object-position:50% 30%" />
+                <span class="figure__tag">Voorbeeldfoto</span>
+              </div>
+              <div class="stack">
+                <blockquote class="display-3 thin" style="margin:0;line-height:1.35">“{g.citaat}”</blockquote>
+                <figcaption><b>{g.naam}</b><br /><span class="muted">{g.rol}</span>{g.bron && <><br /><span class="small muted">{g.bron}</span></>}</figcaption>
+              </div>
+            </figure>
+          ))}
+        </div>
+        <div class="dots" aria-hidden="true">{getuigenissen.map((_, i) => <span class={i === 0 ? 'is-on' : ''}></span>)}</div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="contact">
+      <div class="container grid grid--5-7">
+        <div class="stack">
+          <h2 class="display-2"><span class="thin">Groeien</span>doen we samen.</h2>
+          <p class="lead muted">Laat je gegevens achter. Je accountmanager neemt binnen 1 werkdag contact op voor een kennismaking.</p>
+          <p class="muted">Bel je liever? <a href={telefoon.href}>{telefoon.toon}</a></p>
+          <div class="figure figure--left" style="height:clamp(240px,28vw,360px)">
+            <Image src={fotoSchrijven} alt="Een deelnemer maakt notities tijdens een opleidingsdag" widths={[480, 800]} sizes="(min-width: 981px) 35vw, 100vw" />
+          </div>
+        </div>
+        <div class="panel">
+          <form class="stack" data-lead-form data-endpoint={formEndpoint} data-bron="Contactformulier startpagina" style="gap:var(--space-4)">
+            <p class="notice small" data-interesse-toon hidden></p>
+            <input type="hidden" name="interesse" data-interesse-veld />
+            <ContactFields prefix="contact" />
+            <div class="form-grid">
+              <label class="field">Wie ben je?
+                <select name="wie" required><option value="">Kies</option>{wie.map((w) => <option>{w.label}</option>)}</select>
+              </label>
+              <label class="field">Waar wil je mee verder?
+                <select name="nood"><option value="">Kies (optioneel)</option>{noden.map((n) => <option>{n}</option>)}</select>
+              </label>
+            </div>
+            <label class="field">Wanneer wil je starten?
+              <select name="timing"><option value="">Kies (optioneel)</option>{timing.map((t) => <option>{t}</option>)}</select>
+            </label>
+            <div><button class="btn btn-primary" type="submit">Word partner</button></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="vragen">
+      <div class="container grid grid--4-8">
+        <h2 class="display-3">Veelgestelde vragen</h2>
+        <div class="faq">
+          {faq.map(([vraag, antwoord]) => <details><summary>{vraag}</summary><p class="muted" style="margin-top:var(--space-3)">{antwoord}</p></details>)}
+        </div>
+      </div>
+    </section>
+
   </main>
+  <Footer />
 </Base>
+
+<script>
+  // Huidvraag: toon het plan dat bij de gekozen huidvraag hoort.
+  const chips = document.querySelectorAll<HTMLButtonElement>('[data-huidvraag]');
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    document.querySelectorAll<HTMLElement>('[data-plan]').forEach((p) => { p.hidden = p.dataset.plan !== chip.dataset.huidvraag; });
+  }));
+
+  // Praktijkscan: drie vragen, daarna het resultaat dat bij het pijnpunt hoort.
+  const scan = document.querySelector<HTMLElement>('[data-scan]')!;
+  const antwoord: { wie?: string; pijn?: string; huid: string[] } = { huid: [] };
+  const toon = (sel: string) => {
+    scan.querySelectorAll<HTMLElement>('.scan-step, .scan-result').forEach((el) => { el.hidden = true; });
+    const el = scan.querySelector<HTMLElement>(sel)!;
+    el.hidden = false;
+    el.querySelector<HTMLElement>('[tabindex="-1"]')?.focus({ preventScroll: true });
+    if (scan.getBoundingClientRect().top < 0) scan.scrollIntoView({ block: 'start' });
+  };
+  scan.addEventListener('click', (e) => {
+    const t = (e.target as HTMLElement).closest<HTMLElement>('button');
+    if (!t) return;
+    if (t.dataset.pick) {
+      antwoord[t.dataset.pick as 'wie' | 'pijn'] = t.dataset.value;
+      t.parentElement!.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === t)));
+      const volgende = Number(t.closest<HTMLElement>('.scan-step')!.dataset.step) + 1;
+      window.setTimeout(() => toon(`[data-step="${volgende}"]`), 180);
+    } else if (t.dataset.multi) {
+      const aan = t.getAttribute('aria-pressed') !== 'true';
+      t.setAttribute('aria-pressed', String(aan));
+      antwoord.huid = aan ? [...antwoord.huid, t.dataset.multi] : antwoord.huid.filter((h) => h !== t.dataset.multi);
+    } else if ('back' in t.dataset) {
+      toon(`[data-step="${Number(t.closest<HTMLElement>('.scan-step')!.dataset.step) - 1}"]`);
+    } else if ('show' in t.dataset) {
+      const res = scan.querySelector<HTMLElement>(`[data-result="${antwoord.pijn}"]`)!;
+      res.querySelector<HTMLElement>('[data-result-meta]')!.textContent = ['Je resultaat', antwoord.wie, antwoord.huid.join(', ')].filter(Boolean).join(' · ');
+      res.querySelector<HTMLInputElement>('[data-scan-summary]')!.value = `${antwoord.wie}; pijnpunt: ${antwoord.pijn}; huidvragen: ${antwoord.huid.join(', ') || 'geen'}`;
+      toon(`[data-result="${antwoord.pijn}"]`);
+    } else if ('restart' in t.dataset) {
+      antwoord.wie = antwoord.pijn = undefined; antwoord.huid = [];
+      scan.querySelectorAll('[aria-pressed]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      toon('[data-step="0"]');
+    }
+  });
+
+  // Knoppen met data-interesse vullen het contactformulier vooraf in.
+  document.querySelectorAll<HTMLAnchorElement>('a[data-interesse]').forEach((a) => a.addEventListener('click', () => {
+    document.querySelector<HTMLInputElement>('[data-interesse-veld]')!.value = a.dataset.interesse!;
+    const p = document.querySelector<HTMLElement>('[data-interesse-toon]')!;
+    p.textContent = `Je aanvraag: ${a.dataset.interesse}`; p.hidden = false;
+  }));
+
+  // Formulieren: verzenden naar het ingestelde adres. Zonder adres (testversie) wordt niets verzonden.
+  document.querySelectorAll<HTMLFormElement>('[data-lead-form]').forEach((form) => form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const knop = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
+    const data = Object.fromEntries(new FormData(form)); const endpoint = form.dataset.endpoint;
+    let ok = true;
+    if (endpoint) {
+      knop.disabled = true;
+      try { ok = (await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...data, bron: form.dataset.bron }) })).ok; } catch { ok = false; }
+      knop.disabled = false;
+    }
+    const bericht = document.createElement('div');
+    bericht.className = 'stack'; bericht.setAttribute('role', 'status'); bericht.tabIndex = -1;
+    if (!ok) {
+      bericht.innerHTML = '<p class="notice">Het verzenden is niet gelukt. Probeer het opnieuw of bel ons.</p>';
+      form.append(bericht); return;
+    }
+    bericht.innerHTML = '<p class="display-3">Bedankt voor je aanvraag.</p><p class="muted">Je accountmanager neemt binnen 1 werkdag contact op.</p>' + (endpoint ? '' : '<p class="notice small">Testversie: er is nog niets verzonden. De koppeling met de mailbox of het CRM volgt.</p>');
+    form.replaceWith(bericht); bericht.focus({ preventScroll: true });
+  }));
+
+  // Getuigenissen: knoppen, pijltjestoetsen en streepjes.
+  const track = document.querySelector<HTMLElement>('[data-carousel-track]')!;
+  const schuif = (richting: number) => track.scrollBy({ left: richting * track.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  document.querySelectorAll<HTMLButtonElement>('[data-carousel]').forEach((b) => b.addEventListener('click', () => schuif(Number(b.dataset.carousel))));
+  track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); schuif(e.key === 'ArrowRight' ? 1 : -1); } });
+  track.addEventListener('scroll', () => {
+    const n = Math.round(track.scrollLeft / track.clientWidth);
+    document.querySelectorAll('.dots span').forEach((d, i) => d.classList.toggle('is-on', i === n));
+  }, { passive: true });
+</script>

@@ -1,5 +1,6 @@
 ---
 import '../styles/base.css';
+import '../styles/site.css';
 
 interface Props {
   title: string;
@@ -7,7 +8,7 @@ interface Props {
   noindex?: boolean;
 }
 
-const { title, description = 'Intramedics: merken, methode en begeleiding voor huidprofessionals in België en Nederland.', noindex = false } = Astro.props;
+const { title, description = 'Intramedics verdeelt professionele huidverzorgingsmerken en technologie in België, Nederland en Luxemburg, en begeleidt artsen, huidtherapeuten en huidexperts met opleiding en praktijkondersteuning.', noindex = false } = Astro.props;
 ---
 <!doctype html>
 <html lang="nl">

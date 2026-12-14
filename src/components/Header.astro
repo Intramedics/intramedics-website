@@ -1,0 +1,46 @@
+---
+import { portaal } from '../data/home';
+const nav = [['Merken', '/#merken'], ['Je praktijk', '/#scan'], ['IM Academy', '/#academy'], ['Over ons', '/#wie']];
+---
+<a class="skip" href="#main">Naar de inhoud</a>
+<header class="header">
+  <div class="container header__in">
+    <a class="header__logo" href="/"><img src="/brand/logo-navy.svg" alt="Intramedics, naar de startpagina" width="196" height="36" /></a>
+    <nav class="header__nav" aria-label="Hoofdnavigatie">
+      {nav.map(([label, href]) => <a href={href}>{label}</a>)}
+    </nav>
+    <div class="header__actions">
+      <a class="btn header__portal" href={portaal} aria-label="Mijn Intramedics, het klantenportaal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        <span>Mijn Intramedics</span>
+      </a>
+      <a class="btn btn-primary header__cta" href="/#contact">Word partner</a>
+      <button class="btn header__burger" type="button" data-menu-open aria-label="Open het menu" aria-expanded="false" aria-controls="menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="row" style="justify-content:space-between;margin-bottom:var(--space-5)">
+    <img src="/brand/logo-white.svg" alt="Intramedics" width="152" height="28" />
+    <button class="link" type="button" data-menu-close>Sluiten</button>
+  </div>
+  {nav.map(([label, href]) => <a href={href}>{label}</a>)}
+  <a href={portaal}>Mijn Intramedics</a>
+  <a class="btn btn-on-dark" href="/#contact">Word partner</a>
+</div>
+<a class="btn btn-primary mobile-cta" href="/#contact">Word partner</a>
+
+<script>
+  const menu = document.getElementById('menu')!;
+  const open = document.querySelector<HTMLButtonElement>('[data-menu-open]')!;
+  const set = (on: boolean) => {
+    menu.hidden = !on;
+    open.setAttribute('aria-expanded', String(on));
+    if (on) menu.querySelector<HTMLElement>('[data-menu-close]')?.focus(); else open.focus();
+  };
+  open.addEventListener('click', () => set(true));
+  menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a, [data-menu-close]')) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) set(false); });
+</script>

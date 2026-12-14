@@ -1,0 +1,10 @@
+---
+import { merk, type MerkId } from '../data/home';
+interface Props { ids: readonly MerkId[]; schaal?: number; decoratief?: boolean; }
+const { ids, schaal = 0.8, decoratief = false } = Astro.props;
+---
+{ids.map((id) => {
+  const m = merk(id);
+  const h = Math.round(m.hoogte * schaal);
+  return <img src={`/brand/merken/${m.logo}`} alt={decoratief ? '' : m.naam} height={h} width={Math.round((h * m.w) / m.h)} style={`height:${h}px`} loading="lazy" />;
+})}
