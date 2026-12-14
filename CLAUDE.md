@@ -32,7 +32,9 @@ Publieke website van Intramedics (intramedics.eu). Beheer: Stefanie (marketing, 
 - Doelgroep: artsen, huidtherapeuten en huidexperts, en hun praktijk.
 - Slogan: "Groeien doen we samen". Baseline: "Driven by skin improvement".
 - Niet gebruiken: het woord "salon"; ongestaafde superlatieven ("wereldleider", "ongeëvenaard"); "Vanaf vandaag hoor je erbij"; "campagnes rond resultaat".
-- Merknamen: Dermaceutic, Renophase, Préime, Theraderm, Emmagen, I'M Devices (toestellen: IM Pen, IM Light).
+- Merknamen, in deze volgorde: Dermaceutic, Renophase, Emmagen, IM Devices (toestellen: IM Pen, IM Light), Préime, Theraderm. Schrijf IM Devices altijd zonder apostrof.
+- Dermaceutic-peelings: vermeld "Medical Peel (Class IIa)".
+- Onze aanpak heet Combined Therapy: elk merk heeft een rol in voorbereiden, behandelen of herstellen.
 - Knoppen zeggen wat er gebeurt; geen "Lees meer" zonder context.
 - Medische claims alleen onderbouwd en met vermelding van professioneel gebruik.
 

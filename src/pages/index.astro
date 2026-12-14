@@ -54,7 +54,7 @@ const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
       <div class="container grid grid--7-5 align-center">
         <div class="stack" style="gap:var(--space-6)">
           <h2 class="display-2"><span class="thin">Wie</span>we zijn.</h2>
-          <p class="belief">Wij geloven dat duurzame huidverbetering begint bij <b>kennis, innovatie en samenwerking.</b></p>
+          <p class="belief">Wij geloven dat huidverbetering geen kwestie is van één product of één behandeling, maar van <b>de juiste combinatie op het juiste moment.</b></p>
           <div class="lines">
             {pijlers.map(([naam, tekst]) => (
               <div class="lines__row"><span class="pillar">{naam}</span><span class="muted small">{tekst}</span></div>
@@ -73,7 +73,7 @@ const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
         <div class="grid grid--5-7 align-end" style="gap:var(--space-6)">
           <h2 class="display-2"><span class="thin">De huid bepaalt</span>het resultaat.</h2>
           <div class="stack" style="gap:var(--space-4)">
-            <p class="muted">Voorbereiden, behandelen en herstellen horen samen. Daarom selecteren we merken op inhoud en klinische relevantie, zodat ze elkaar versterken. Kies een huidvraag en zie hoe.</p>
+            <p class="muted">Je kunt met één merk werken. Wij kijken breder: elk merk in ons aanbod heeft een eigen rol in het voorbereiden, behandelen of herstellen van de huid. Samen vormen ze één aanpak: Combined Therapy. Kies een huidvraag en zie hoe ze elkaar aanvullen.</p>
             <div class="chips chips--scroll" role="group" aria-label="Huidvraag">
               {huidvragen.map((v, i) => <button class="option option--chip" type="button" data-huidvraag={v.id} aria-pressed={i === 0 ? 'true' : 'false'}>{v.naam}</button>)}
             </div>
@@ -93,7 +93,7 @@ const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
               </ol>
               <div class="plan__foot">
                 <a class="btn btn-primary" href="#contact" data-interesse={`Behandeladvies: ${v.naam}`}>Vraag behandeladvies</a>
-                <p class="xs muted" style="margin-top:var(--space-4)">Uitsluitend voor professioneel gebruik, volgens indicatie en bevoegdheid. [Indeling te bevestigen]</p>
+                <p class="xs muted" style="margin-top:var(--space-4)">Dermaceutic Medical Peels zijn medische hulpmiddelen klasse IIa. Uitsluitend voor professioneel gebruik, volgens indicatie en bevoegdheid. [Indeling te bevestigen]</p>
               </div>
             </div>
           ))}
@@ -179,11 +179,10 @@ const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
         </div>
         <div class="stack">
           <h2 class="display-2"><span class="thin">IM Academy.</span>Kennis brengt je verder.</h2>
-          <p class="lead muted">Een merk is pas sterk als je weet hoe je het inzet. Daarom hoort opleiding bij elk partnerschap, gratis, voor jou en je team.</p>
+          <p class="lead muted">Een merk is pas sterk als je weet hoe je het inzet. Daarom hoort opleiding bij elk partnerschap, voor jou en je team.</p>
           <div class="lines">
             {academy.map(([naam, tekst]) => <div class="lines__row"><b>{naam}</b><span class="muted small">{tekst}</span></div>)}
           </div>
-          <p class="small muted">In Sint-Denijs-Westrem en Hilversum · Thema’s: peelings, microneedling, LED, combinatietherapie</p>
           <div><a class="btn btn-primary" href="#contact" data-interesse="IM Academy: info voor nieuwe partners">Ontdek de IM Academy als partner</a></div>
         </div>
       </div>
@@ -242,7 +241,7 @@ const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
             <label class="field">Wanneer wil je starten?
               <select name="timing"><option value="">Kies (optioneel)</option>{timing.map((t) => <option>{t}</option>)}</select>
             </label>
-            <div><button class="btn btn-primary" type="submit">Word partner</button></div>
+            <div><button class="btn btn-primary" type="submit">Vraag een kennismaking aan</button></div>
           </form>
         </div>
       </div>
