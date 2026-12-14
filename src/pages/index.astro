@@ -7,16 +7,15 @@ import Logos from '../components/Logos.astro';
 import ContactFields from '../components/ContactFields.astro';
 import { merken, merkenlijst, pijlers, huidvragen, fasen, onderdelen, wie, pijnpunten, academy, getuigenissen, noden, timing, faq, telefoon } from '../data/home';
 
-import fotoHero from '../assets/foto/opleiding-spreker.jpg';
-import fotoOverleg from '../assets/foto/opleiding-overleg.jpg';
+import fotoGesprek from '../assets/foto/gesprek.jpg';
+import fotoTas from '../assets/foto/tas.jpg';
 import fotoGebouw from '../assets/foto/gebouw.jpg';
-import fotoBehandeling from '../assets/foto/behandeling-detail.jpg';
+import fotoPubliek from '../assets/foto/publiek.jpg';
 import fotoSchrijven from '../assets/foto/schrijven.jpg';
-import fotoQuote1 from '../assets/foto/behandeling-doorkijk.jpg';
-import fotoQuote2 from '../assets/foto/behandelkamer.jpg';
-import fotoQuote3 from '../assets/foto/ontvangst-bloemen.jpg';
+import fotoQuoteGesprek from '../assets/foto/quote-gesprek.jpg';
+import fotoQuotePubliek from '../assets/foto/quote-publiek.jpg';
 
-const quoteFoto = { 'quote-gesprek': fotoQuote1, 'quote-publiek': fotoQuote2, schrijven: fotoQuote3 } as const;
+const quoteFoto = { 'quote-gesprek': fotoQuoteGesprek, 'quote-publiek': fotoQuotePubliek, schrijven: fotoSchrijven } as const;
 const alleMerken = merken.map((m) => m.id);
 const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
 ---
@@ -35,7 +34,7 @@ const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
           </div>
         </div>
         <div class="figure figure--left hero__figure">
-          <Image src={fotoHero} alt="Opleiding bij Intramedics: een spreker licht een klinische casus toe aan huidprofessionals" widths={[480, 800, 1200]} sizes="(min-width: 981px) 40vw, 100vw" loading="eager" fetchpriority="high" />
+          <Image src={fotoGesprek} alt="Professionals in gesprek tijdens een opleidingsdag van Intramedics" widths={[480, 800, 1200]} sizes="(min-width: 981px) 40vw, 100vw" loading="eager" fetchpriority="high" />
         </div>
       </div>
     </section>
@@ -64,7 +63,7 @@ const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
           <div><a class="btn btn-primary" href="#contact" data-interesse="Kennismakingsgesprek">Plan een kennismakingsgesprek</a></div>
         </div>
         <div class="figure" style="height:clamp(320px,42vw,600px)">
-          <Image src={fotoOverleg} alt="Huidprofessionals bespreken producten tijdens een opleiding bij Intramedics" widths={[480, 800, 1200]} sizes="(min-width: 981px) 40vw, 100vw" />
+          <Image src={fotoTas} alt="Deelnemer met een tas van Intramedics op een opleidingsdag" widths={[480, 800, 1200]} sizes="(min-width: 981px) 40vw, 100vw" />
         </div>
       </div>
     </section>
@@ -176,7 +175,7 @@ const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
     <section class="section" id="academy">
       <div class="container grid grid--5-7 align-center">
         <div class="figure" style="height:clamp(320px,44vw,620px)">
-          <Image src={fotoBehandeling} alt="Een behandeling wordt gedemonstreerd tijdens een praktijkopleiding" widths={[480, 800, 1200]} sizes="(min-width: 981px) 40vw, 100vw" />
+          <Image src={fotoPubliek} alt="Deelnemers tijdens de Advanced Course van de IM Academy" widths={[480, 800, 1200]} sizes="(min-width: 981px) 40vw, 100vw" />
         </div>
         <div class="stack">
           <h2 class="display-2"><span class="thin">IM Academy.</span>Kennis brengt je verder.</h2>
@@ -203,7 +202,7 @@ const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
           {getuigenissen.map((g, i) => (
             <figure class="carousel__item" role="group" aria-roledescription="dia" aria-label={`${i + 1} van ${getuigenissen.length}`}>
               <div class="figure figure--left carousel__figure">
-                <Image src={quoteFoto[g.foto as keyof typeof quoteFoto]} alt="" widths={[480, 800]} sizes="(min-width: 981px) 30vw, 100vw" />
+                <Image src={quoteFoto[g.foto as keyof typeof quoteFoto]} alt="" widths={[480, 800]} sizes="(min-width: 981px) 30vw, 100vw" style="object-position:50% 30%" />
                 <span class="figure__tag">Voorbeeldfoto</span>
               </div>
               <div class="stack">
