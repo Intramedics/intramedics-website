@@ -16,7 +16,7 @@ export const merk = (id: MerkId) => merken.find((m) => m.id === id)!;
 export const merkenlijst = 'Dermaceutic, Renophase, Emmagen, IM Devices, Préime en Theraderm';
 
 export const pijlers = [
-  ['Innoveren', 'We kiezen merken en technologie op wetenschappelijke onderbouwing en klinische relevantie.'],
+  ['Innoveren', 'Merken kiezen op wetenschap en klinische relevantie.'],
   ['Opleiden', 'Investeren in kennis en professionele ontwikkeling.'],
   ['Begeleiden', 'Samen bouwen aan duurzame praktijkgroei.'],
 ];
@@ -26,12 +26,12 @@ const voor: MerkId[] = ['renophase', 'imlight'];
 const herstel: MerkId[] = ['renophase', 'emmagen', 'imlight'];
 
 export const huidvragen: { id: string; naam: string; tekst: string; behandelen: MerkId[] }[] = [
-  { id: 'pigmentatie', naam: 'Pigmentatie', tekst: 'Inflammatie kan pigment aanwakkeren. Daarom eerst de huid tot rust brengen, dan een Dermaceutic Medical Peel (Class IIa) op maat en thuisverzorging die het resultaat vasthoudt.', behandelen: ['dermaceutic'] },
-  { id: 'huidveroudering', naam: 'Huidveroudering', tekst: 'Laaggradige inflammatie speelt mee in huidveroudering. Eerst de huidbarrière versterken, dan gericht stimuleren met Medical Peels (Class IIa) en microneedling.', behandelen: ['dermaceutic', 'preime', 'impen'] },
-  { id: 'acne', naam: 'Acne', tekst: 'Acne is inflammatie. Eerst de reactieve huid tot rust brengen, dan stap voor stap behandelen met Dermaceutic Medical Peels (Class IIa) en microneedling.', behandelen: ['dermaceutic', 'impen'] },
+  { id: 'pigmentatie', naam: 'Pigmentatie', tekst: 'Inflammatie kan pigment aanwakkeren. Daarom eerst de huid tot rust brengen, dan een Dermaceutic Medical Peel op maat en thuisverzorging die het resultaat vasthoudt.', behandelen: ['dermaceutic'] },
+  { id: 'huidveroudering', naam: 'Huidveroudering', tekst: 'Laaggradige inflammatie speelt mee in huidveroudering. Eerst de huidbarrière versterken, dan gericht stimuleren met Dermaceutic Medical Peels en IM Pen microneedling.', behandelen: ['dermaceutic', 'preime', 'impen'] },
+  { id: 'acne', naam: 'Acne', tekst: 'Acne is inflammatie. Eerst de reactieve huid tot rust brengen, dan stap voor stap behandelen met Dermaceutic Medical Peels en IM Pen microneedling.', behandelen: ['dermaceutic', 'impen'] },
   { id: 'huidherstel', naam: 'Huidherstel', tekst: 'Een verstoorde huidbarrière houdt inflammatie in stand. Herstel en hydratatie zijn de basis voor elke volgende behandeling.', behandelen: ['dermaceutic', 'impen'] },
   { id: 'gevoelige-huid', naam: 'Gevoelige huid', tekst: 'Een reactieve huid vraagt eerst rust: inflammatie temperen en de huidbarrière versterken. Corrigeren komt pas daarna.', behandelen: ['dermaceutic'] },
-  { id: 'huidstevigheid', naam: 'Huidstevigheid', tekst: 'Stevigheid bouw je op in de diepere huidlagen. Op een voorbereide huid stimuleer je gericht met microneedling en innovatieve behandeloplossingen.', behandelen: ['preime', 'impen'] },
+  { id: 'huidstevigheid', naam: 'Huidstevigheid', tekst: 'Stevigheid bouw je op in de diepere huidlagen. Op een voorbereide huid stimuleer je gericht met IM Pen microneedling en innovatieve behandeloplossingen.', behandelen: ['preime', 'impen'] },
 ];
 export const fasen = (v: (typeof huidvragen)[number]) => [
   ['Voorbereiden', voor],
@@ -82,7 +82,7 @@ export const faq = [
   ['Welke merken verdeelt Intramedics?', 'Dermaceutic, Renophase, Emmagen, IM Devices (IM Pen en IM Light), Préime en Theraderm.'],
   ['Wie kan partner worden?', '[Artsen, klinieken, huidtherapeuten, huidexperts en starters. Voorwaarden invullen.]'],
   ['Is er een startpakket of een minimale bestelling?', '[Invullen]'],
-  ['Welke opleiding krijg ik?', 'Learning by doing, masterclasses en webinars in de IM Academy. Gratis voor partners.'],
+  ['Welke opleiding krijg ik?', 'Learning by doing, masterclasses en webinars in de IM Academy, voor jou en je team.'],
   ['Ik ben al klant. Waar bestel ik?', 'In Mijn Intramedics, het klantenportaal.'],
 ];
 
