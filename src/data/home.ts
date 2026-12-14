@@ -16,7 +16,7 @@ export const merk = (id: MerkId) => merken.find((m) => m.id === id)!;
 export const merkenlijst = 'Dermaceutic, Renophase, Emmagen, IM Devices, Préime en Theraderm';
 
 export const pijlers = [
-  ['Innoveren', 'Merken kiezen op wetenschap en klinische relevantie.'],
+  ['Innoveren', 'Vertrekken vanuit wetenschap en klinische relevantie.'],
   ['Opleiden', 'Investeren in kennis en professionele ontwikkeling.'],
   ['Begeleiden', 'Samen bouwen aan duurzame praktijkgroei.'],
 ];
@@ -42,7 +42,7 @@ export const fasen = (v: (typeof huidvragen)[number]) => [
 export const onderdelen = [
   ['Intramedics', 'Distributie van professionele merken en begeleiding van partners.'],
   ['Art Medico Clinic', 'Onze huidpraktijk, waar we protocollen en combinaties toepassen en evalueren.'],
-  ['IM Academy', 'Opleiding en kennisdeling, ook in Hilversum.'],
+  ['IM Academy', 'Opleiding en kennisdeling, in Gent en Hilversum.'],
   ['Emmagenics', 'Productontwikkeling vanuit vragen uit de praktijk.'],
 ];
 
@@ -77,13 +77,18 @@ export const getuigenissen = [
 export const noden = ['Nieuwe merken in mijn aanbod', 'Technologie: IM Pen of IM Light', 'Een praktijk opstarten', 'Overstappen van leverancier'];
 export const timing = ['Zo snel mogelijk', 'Binnen 3 maanden', 'Ik oriënteer me'];
 
+// Volgorde: wie, wat, waarom, voor wie, hoe starten, opleiding, waar, bestaande klanten.
+// Elk antwoord moet los leesbaar zijn (zoekmachines en AI-assistenten nemen het apart over): noem Intramedics bij naam.
 export const faq = [
-  ['Waarom Combined Therapy?', 'Omdat het resultaat niet alleen afhangt van de behandeling zelf, maar ook van hoe de huid voorbereid is en hoe ze nadien herstelt. De juiste combinatie in de juiste volgorde maakt het verschil.'],
-  ['Welke merken verdeelt Intramedics?', 'Dermaceutic, Renophase, Emmagen, IM Devices (IM Pen en IM Light), Préime en Theraderm.'],
-  ['Wie kan partner worden?', '[Artsen, klinieken, huidtherapeuten, huidexperts en starters. Voorwaarden invullen.]'],
+  ['Wat doet Intramedics?', 'Intramedics verdeelt professionele huidverzorgingsmerken en technologie in België, Nederland en Luxemburg. Artsen, huidtherapeuten en huidexperts krijgen er ook opleiding in de IM Academy en begeleiding van hun praktijk bij.'],
+  ['Welke merken verdeelt Intramedics?', 'Intramedics verdeelt Dermaceutic, Renophase, Emmagen, IM Devices (IM Pen microneedling en IM Light LED-therapie), Préime en Theraderm.'],
+  ['Waarom werkt Intramedics met Combined Therapy?', 'Omdat het resultaat niet alleen afhangt van de behandeling zelf, maar ook van hoe de huid voorbereid is en hoe ze nadien herstelt. Elk merk heeft daarin een rol: Renophase en IM Light LED-therapie bereiden de huid voor, Dermaceutic Medical Peels en IM Pen microneedling behandelen, Emmagen ondersteunt het herstel.'],
+  ['Wie kan partner worden van Intramedics?', '[Artsen, klinieken, huidtherapeuten, huidexperts en starters. Voorwaarden invullen.]'],
+  ['Hoe word ik partner van Intramedics?', 'Vraag een kennismaking aan via het formulier op deze pagina. Je accountmanager neemt binnen 1 werkdag contact op en bekijkt met jou welke merken en opleidingen bij je praktijk passen.'],
   ['Is er een startpakket of een minimale bestelling?', '[Invullen]'],
-  ['Welke opleiding krijg ik?', 'Learning by doing, masterclasses en webinars in de IM Academy, voor jou en je team.'],
-  ['Ik ben al klant. Waar bestel ik?', 'In Mijn Intramedics, het klantenportaal.'],
+  ['Welke opleidingen biedt de IM Academy?', 'Partners van Intramedics volgen Learning by doing, masterclasses en webinars in de IM Academy, in Gent en Hilversum, voor jou en je team.'],
+  ['Waar vind ik Intramedics?', 'Intramedics HQ ligt aan de Kortrijksesteenweg 1202 B/C in Sint-Denijs-Westrem (Gent), België. Intramedics office ligt aan de Catharina van Renneslaan 20 in Hilversum, Nederland.'],
+  ['Ik ben al klant. Waar bestel ik?', 'Bestaande klanten bestellen in Mijn Intramedics, het klantenportaal op shop.intramedics.eu.'],
 ];
 
 export const portaal = 'https://shop.intramedics.eu';

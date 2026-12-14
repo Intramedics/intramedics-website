@@ -17,6 +17,29 @@ import fotoQuotePubliek from '../assets/foto/quote-publiek.jpg';
 
 const quoteFoto = { 'quote-gesprek': fotoQuoteGesprek, 'quote-publiek': fotoQuotePubliek, schrijven: fotoSchrijven } as const;
 const alleMerken = merken.map((m) => m.id);
+const faqData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      name: 'Intramedics',
+      url: 'https://www.intramedics.eu',
+      slogan: 'Groeien doen we samen',
+      description: `Intramedics verdeelt ${merkenlijst} in België, Nederland en Luxemburg en begeleidt artsen, huidtherapeuten en huidexperts met opleiding en praktijkontwikkeling.`,
+      areaServed: ['BE', 'NL', 'LU'],
+      telephone: telefoon.toon,
+      address: [
+        { '@type': 'PostalAddress', streetAddress: 'Kortrijksesteenweg 1202 B/C', addressLocality: 'Sint-Denijs-Westrem', addressCountry: 'BE' },
+        { '@type': 'PostalAddress', streetAddress: 'Catharina van Renneslaan 20', addressLocality: 'Hilversum', addressCountry: 'NL' },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      // Plaatshouders tussen haken gaan niet mee.
+      mainEntity: faq.filter(([, a]) => !a.startsWith('[')).map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    },
+  ],
+};
 const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
 ---
 <Base title="Intramedics | Sterke merken, één professionele partner" noindex>
@@ -93,7 +116,7 @@ const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
               </ol>
               <div class="plan__foot">
                 <a class="btn btn-primary" href="#contact" data-interesse={`Behandeladvies: ${v.naam}`}>Vraag behandeladvies</a>
-                <p class="xs muted" style="margin-top:var(--space-4)">Dermaceutic Medical Peels zijn medische hulpmiddelen klasse IIa. Uitsluitend voor professioneel gebruik, volgens indicatie en bevoegdheid. [Indeling te bevestigen]</p>
+                <p class="xs muted" style="margin-top:var(--space-4)">Dermaceutic Medical Peels zijn medische hulpmiddelen klasse IIa. Uitsluitend voor professioneel gebruik, volgens indicatie en bevoegdheid.</p>
               </div>
             </div>
           ))}
@@ -258,6 +281,7 @@ const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
 
   </main>
   <Footer />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqData)} />
 </Base>
 
 <script>
